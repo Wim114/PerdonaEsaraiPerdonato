@@ -26,13 +26,15 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--cream);
+            background: linear-gradient(180deg, #000000 0%, #1a1a1a 20%, #4a4a4a 50%, #a0a0a0 80%, #F1EEE7 100%);
+            background-attachment: fixed;
             color: var(--black);
             line-height: 1.6;
             overflow-x: hidden;
+            min-height: 100vh;
         }
 
-        /* Animated Background */
+        /* Enhanced Animated Background */
         .animated-bg {
             position: fixed;
             top: 0;
@@ -44,22 +46,39 @@
             overflow: hidden;
         }
 
+        /* Animated Mesh Gradient */
         .bg-gradient {
             position: absolute;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 20% 50%, rgba(0, 193, 95, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(0, 193, 95, 0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 40% 20%, rgba(0, 193, 95, 0.06) 0%, transparent 50%);
-            animation: gradientShift 20s ease infinite;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 193, 95, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(0, 229, 112, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 40% 60%, rgba(0, 193, 95, 0.05) 0%, transparent 35%),
+                radial-gradient(circle at 70% 30%, rgba(0, 229, 112, 0.04) 0%, transparent 30%);
+            animation: meshMove 25s ease-in-out infinite;
         }
 
-        @keyframes gradientShift {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(-5%, -5%) rotate(120deg); }
-            66% { transform: translate(5%, 5%) rotate(240deg); }
+        @keyframes meshMove {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            25% { 
+                transform: translate(3%, -3%) scale(1.05);
+                opacity: 0.9;
+            }
+            50% { 
+                transform: translate(-2%, 4%) scale(0.95);
+                opacity: 1;
+            }
+            75% { 
+                transform: translate(4%, 2%) scale(1.02);
+                opacity: 0.95;
+            }
         }
 
+        /* Organic Blobs */
         .floating-shapes {
             position: absolute;
             width: 100%;
@@ -68,69 +87,320 @@
 
         .shape {
             position: absolute;
-            border-radius: 50%;
-            filter: blur(40px);
-            opacity: 0.3;
-            animation: float 20s infinite ease-in-out;
+            filter: blur(60px);
+            opacity: 0.35;
+            animation: organicFloat 25s infinite ease-in-out;
+            mix-blend-mode: multiply;
+        }
+
+        .shape.blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: organicFloat 25s infinite ease-in-out, morphBlob 15s infinite ease-in-out;
+        }
+
+        @keyframes organicFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, -100px) rotate(90deg);
+            }
+            50% {
+                transform: translate(-80px, 80px) rotate(180deg);
+            }
+            75% {
+                transform: translate(80px, 100px) rotate(270deg);
+            }
+        }
+
+        @keyframes morphBlob {
+            0%, 100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            25% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            }
+            50% {
+                border-radius: 50% 50% 30% 70% / 30% 70% 70% 30%;
+            }
+            75% {
+                border-radius: 30% 70% 50% 50% / 70% 30% 30% 70%;
+            }
         }
 
         .shape:nth-child(1) {
-            width: 300px;
-            height: 300px;
-            background: rgba(0, 193, 95, 0.2);
-            top: 10%;
-            left: 10%;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0, 193, 95, 0.2), rgba(0, 229, 112, 0.15));
+            top: 5%;
+            left: 5%;
             animation-delay: 0s;
-            animation-duration: 25s;
-        }
-
-        .shape:nth-child(2) {
-            width: 200px;
-            height: 200px;
-            background: rgba(0, 193, 95, 0.15);
-            top: 60%;
-            right: 20%;
-            animation-delay: -5s;
-            animation-duration: 20s;
-        }
-
-        .shape:nth-child(3) {
-            width: 250px;
-            height: 250px;
-            background: rgba(0, 193, 95, 0.12);
-            bottom: 20%;
-            left: 30%;
-            animation-delay: -10s;
             animation-duration: 30s;
         }
 
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(50px, -50px) scale(1.1);
-            }
-            66% {
-                transform: translate(-30px, 30px) scale(0.9);
-            }
+        .shape:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 229, 112, 0.18), rgba(0, 193, 95, 0.12));
+            top: 50%;
+            right: 10%;
+            animation-delay: -8s;
+            animation-duration: 25s;
         }
 
-        /* Grid Pattern */
-        .grid-pattern {
+        .shape:nth-child(3) {
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(135deg, rgba(0, 193, 95, 0.15), rgba(0, 229, 112, 0.1));
+            bottom: 10%;
+            left: 20%;
+            animation-delay: -15s;
+            animation-duration: 35s;
+        }
+
+        .shape:nth-child(4) {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(0, 229, 112, 0.2), rgba(0, 193, 95, 0.15));
+            top: 30%;
+            left: 50%;
+            animation-delay: -5s;
+            animation-duration: 28s;
+        }
+
+        .shape:nth-child(5) {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, rgba(0, 193, 95, 0.12), rgba(0, 229, 112, 0.08));
+            bottom: 30%;
+            right: 30%;
+            animation-delay: -12s;
+            animation-duration: 32s;
+        }
+
+        .shape:nth-child(6) {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(0, 229, 112, 0.16), rgba(0, 193, 95, 0.1));
+            top: 70%;
+            left: 60%;
+            animation-delay: -18s;
+            animation-duration: 27s;
+        }
+
+        /* Enhanced Particle System */
+        .particles {
             position: absolute;
             width: 100%;
             height: 100%;
-            background-image: 
-                linear-gradient(rgba(0, 193, 95, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 193, 95, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridMove 20s linear infinite;
         }
 
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--green);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 20s infinite ease-in-out;
+            box-shadow: 0 0 4px rgba(0, 193, 95, 0.5);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(0) scale(0);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(50vh) translateX(50px) scale(1);
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) translateX(-30px) scale(1.5);
+            }
+        }
+
+        /* Wavy Lines */
+        .wave-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .wave-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 193, 95, 0.2), transparent);
+            animation: wave 15s ease-in-out infinite;
+        }
+
+        .wave-line:nth-child(1) {
+            top: 20%;
+            animation-delay: 0s;
+        }
+
+        .wave-line:nth-child(2) {
+            top: 50%;
+            animation-delay: -5s;
+        }
+
+        .wave-line:nth-child(3) {
+            top: 80%;
+            animation-delay: -10s;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateX(-100%) scaleX(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: translateX(100%) scaleX(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        /* Floating Orbs */
+        .floating-orbs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 229, 112, 0.3), rgba(0, 193, 95, 0.1));
+            filter: blur(40px);
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .orb:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 15%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: -7s;
+        }
+
+        .orb:nth-child(3) {
+            width: 180px;
+            height: 180px;
+            top: 60%;
+            right: 25%;
+            animation-delay: -14s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.4;
+            }
+            33% {
+                transform: translate(50px, -80px) scale(1.2);
+                opacity: 0.6;
+            }
+            66% {
+                transform: translate(-60px, 60px) scale(0.9);
+                opacity: 0.5;
+            }
+        }
+
+        /* Subtle Sparkles */
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--green);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 4s ease-in-out infinite;
+            box-shadow: 0 0 8px rgba(0, 193, 95, 0.8);
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Pulsing Rings - Enhanced */
+        .pulse-rings {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            border: 1px solid rgba(0, 193, 95, 0.15);
+            border-radius: 50%;
+            animation: ringPulse 8s ease-out infinite;
+        }
+
+        .pulse-ring:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: 15%;
+            right: 12%;
+            animation-delay: 0s;
+        }
+
+        .pulse-ring:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            bottom: 10%;
+            left: 8%;
+            animation-delay: 2.5s;
+        }
+
+        .pulse-ring:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            top: 55%;
+            right: 35%;
+            animation-delay: 5s;
+        }
+
+        @keyframes ringPulse {
+            0% {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            40% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
         }
 
         /* Content Wrapper */
@@ -253,11 +523,15 @@
             align-items: center;
             gap: 1rem;
             text-decoration: none;
-            color: var(--black);
+            color: var(--white);
             font-weight: 900;
             font-size: 1.75rem;
             letter-spacing: -0.5px;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .nav-logo {
+            color: var(--black);
         }
 
         .nav-logo:hover {
@@ -273,7 +547,12 @@
         .logo-mark .logo-petal {
             width: 22px;
             height: 22px;
+            background: var(--white);
             transition: all 0.5s var(--ease-out-expo);
+        }
+
+        .nav.scrolled .logo-mark .logo-petal {
+            background: var(--green);
         }
 
         .nav-logo:hover .logo-petal {
@@ -298,9 +577,13 @@
         .menu-toggle span {
             width: 30px;
             height: 3px;
-            background: var(--black);
+            background: var(--white);
             border-radius: 3px;
             transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .menu-toggle span {
+            background: var(--black);
         }
 
         .menu-toggle.active span:nth-child(1) {
@@ -323,12 +606,16 @@
         }
 
         .nav-link {
-            color: var(--black);
+            color: var(--white);
             text-decoration: none;
             font-weight: 500;
             padding: 0.5rem 1rem;
             position: relative;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .nav-link {
+            color: var(--black);
         }
 
         .nav-link::after {
@@ -338,9 +625,13 @@
             left: 50%;
             width: 0;
             height: 2px;
-            background: var(--green);
+            background: var(--white);
             transform: translateX(-50%);
             transition: width 0.3s ease;
+        }
+
+        .nav.scrolled .nav-link::after {
+            background: var(--green);
         }
 
         .nav-link:hover::after {
@@ -479,6 +770,7 @@
             font-weight: 900;
             line-height: 1.1;
             margin-bottom: 1.5rem;
+            color: var(--white);
         }
 
         .hero-title em {
@@ -495,7 +787,7 @@
 
         .hero-description {
             font-size: 1.25rem;
-            color: var(--gray);
+            color: rgba(255, 255, 255, 0.9);
             margin-bottom: 2rem;
         }
 
@@ -505,130 +797,386 @@
             flex-wrap: wrap;
         }
 
-        .stats-card {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        /* Floating Stats Showcase */
+        .stats-showcase {
             position: relative;
-            transition: transform 0.3s ease;
+            width: 100%;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .stats-card:hover {
-            transform: translateY(-5px);
+        .stats-floating-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
         }
 
-        .stats-card::before {
-            content: '';
+        /* Center Anchor */
+        .stats-center-anchor {
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, var(--green), #00E570, var(--green));
-            background-size: 200% 100%;
-            animation: shimmer 3s linear infinite;
-            border-radius: 20px 20px 0 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, var(--green), #00E570);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 80px rgba(0, 193, 95, 0.6),
+                        0 0 150px rgba(0, 193, 95, 0.4),
+                        inset 0 0 50px rgba(255, 255, 255, 0.2);
+            animation: centerPulse 3s ease-in-out infinite;
+            z-index: 10;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
+        @keyframes centerPulse {
+            0%, 100% {
+                box-shadow: 0 0 80px rgba(0, 193, 95, 0.6),
+                            0 0 150px rgba(0, 193, 95, 0.4),
+                            inset 0 0 50px rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 100px rgba(0, 193, 95, 0.8),
+                            0 0 180px rgba(0, 193, 95, 0.5),
+                            inset 0 0 60px rgba(255, 255, 255, 0.3);
+            }
         }
 
-        .stat {
+        .stats-center-content {
             text-align: center;
+            color: var(--white);
+            padding: 1rem;
         }
 
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--green);
+        .stats-center-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.95;
             margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .stat-label {
-            font-size: 0.875rem;
-            color: var(--gray);
-        }
-
-        /* Services Section */
-        .services {
-            padding: 5rem 2rem;
-            background: var(--white);
-            position: relative;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 4vw, 3rem);
+        .stats-center-value {
+            font-size: 2.2rem;
             font-weight: 900;
-            margin-bottom: 1rem;
+            line-height: 1;
         }
 
-        .section-title em {
-            color: var(--green);
-            font-style: normal;
-        }
-
-        .services-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background: var(--cream);
-            padding: 2rem;
-            border-radius: 12px;
-            transition: all 0.4s var(--ease-out-expo);
-            position: relative;
+        /* Floating Stats */
+        .floating-stat {
+            position: absolute;
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
             overflow: hidden;
+            border: 2px solid rgba(0, 193, 95, 0.1);
+            min-width: 160px;
         }
 
-        .service-card::before {
+        .floating-stat::before {
             content: '';
             position: absolute;
             top: 0;
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 193, 95, 0.1), transparent);
+            background: linear-gradient(90deg, transparent, rgba(0, 193, 95, 0.15), transparent);
             transition: left 0.5s;
         }
 
-        .service-card:hover::before {
+        .floating-stat:hover::before {
             left: 100%;
         }
 
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        .floating-stat:hover {
+            transform: scale(1.1);
+            box-shadow: 0 30px 80px rgba(0, 193, 95, 0.3);
+            border-color: var(--green);
         }
 
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--green);
-            color: var(--white);
-            border-radius: 50%;
+        .floating-stat-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--green), #00E570);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            display: block;
+        }
+
+        .floating-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Shape Variations */
+        .shape-1 {
+            border-radius: 25px 50px 25px 50px;
+        }
+
+        .shape-2 {
+            border-radius: 50px 20px 50px 20px;
+        }
+
+        .shape-3 {
+            border-radius: 40px 15px 40px 15px;
+        }
+
+        .shape-4 {
+            border-radius: 20px 45px 20px 45px;
+        }
+
+        /* Services Section - Stunning Design */
+        .services {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.03) 0%, transparent 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 193, 95, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .section-title em {
+            color: var(--green);
+            font-style: normal;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title em::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            opacity: 0.3;
+            border-radius: 10px;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+            padding: 3rem;
+            border-radius: 30px;
+            transition: all 0.5s var(--ease-out-expo);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(0, 193, 95, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 193, 95, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+            animation: rotateGlow 8s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            to { transform: rotate(360deg); }
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .service-card:hover::after {
+            left: 150%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 193, 95, 0.25),
+                        0 0 0 1px rgba(0, 193, 95, 0.3);
+            border-color: var(--green);
+        }
+
+        .service-icon-wrapper {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--green), #00E570);
+            border-radius: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            transition: all 0.5s var(--ease-out-expo);
+            box-shadow: 0 10px 30px rgba(0, 193, 95, 0.3);
+        }
+
+        .service-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, var(--green), #00E570, var(--green));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover .service-icon-wrapper::before {
+            opacity: 1;
+            animation: borderPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        .service-card:hover .service-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 50px rgba(0, 193, 95, 0.5);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .service-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            color: var(--black);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-value {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--green), #00E570);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 1;
             transition: all 0.3s ease;
         }
 
-        .service-card:hover .service-icon {
-            transform: scale(1.1) rotate(10deg);
+        .service-card:hover .service-value {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 193, 95, 0.4);
+        }
+
+        /* Decorative Elements */
+        .services-decoration {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .decoration-circle {
+            position: absolute;
+            border: 2px solid rgba(0, 193, 95, 0.1);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .decoration-circle:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            right: 5%;
+            animation-delay: 0s;
+        }
+
+        .decoration-circle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            left: 8%;
+            animation-delay: -5s;
+        }
+
+        .decoration-circle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -10s;
         }
 
         /* Features Section */
@@ -655,10 +1203,19 @@
         }
 
         .feature-number {
-            font-size: 3rem;
+            font-size: 3.5rem;
             font-weight: 900;
             color: var(--green);
             margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            color: var(--gray);
         }
 
         /* CTA Section */
@@ -782,8 +1339,31 @@
                 text-align: center;
             }
 
-            .stats-grid {
-                grid-template-columns: 1fr;
+            .stats-floating-container {
+                width: 100%;
+                height: 500px;
+            }
+
+            .stats-center-anchor {
+                width: 140px;
+                height: 140px;
+            }
+
+            .stats-center-value {
+                font-size: 1.8rem;
+            }
+
+            .floating-stat {
+                padding: 1rem 1.5rem;
+                min-width: 130px;
+            }
+
+            .floating-stat-value {
+                font-size: 1.8rem;
+            }
+
+            .floating-stat-label {
+                font-size: 0.8rem;
             }
 
             .services-grid {
@@ -801,19 +1381,42 @@
             .hero-buttons {
                 justify-content: center;
             }
+
+            .service-card {
+                padding: 2rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Animated Background -->
+    <!-- Enhanced Animated Background -->
     <div class="animated-bg">
         <div class="bg-gradient"></div>
-        <div class="grid-pattern"></div>
-        <div class="floating-shapes">
-            <div class="shape"></div>
-            <div class="shape"></div>
-            <div class="shape"></div>
+        <div class="wave-lines">
+            <div class="wave-line"></div>
+            <div class="wave-line"></div>
+            <div class="wave-line"></div>
         </div>
+        <div class="floating-shapes">
+            <div class="shape blob"></div>
+            <div class="shape blob"></div>
+            <div class="shape blob"></div>
+            <div class="shape blob"></div>
+            <div class="shape blob"></div>
+            <div class="shape blob"></div>
+        </div>
+        <div class="floating-orbs">
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+        <div class="pulse-rings">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+        </div>
+        <div class="sparkles" id="sparkles"></div>
+        <div class="particles" id="particles"></div>
     </div>
 
     <!-- Preloader -->
@@ -895,24 +1498,35 @@
                 </div>
 
                 <div class="hero-visual">
-                    <div class="stats-card reveal">
-                        <h3 style="text-align: center; margin-bottom: 2rem;">Expected Results in 90 Days</h3>
-                        <div class="stats-grid">
-                            <div class="stat">
-                                <div class="stat-value">€8.4k</div>
-                                <div class="stat-label">Monthly Revenue</div>
+                    <div class="stats-showcase reveal">
+                        <div class="stats-floating-container" id="statsContainer">
+                            <!-- Center Anchor -->
+                            <div class="stats-center-anchor">
+                                <div class="stats-center-content">
+                                    <div class="stats-center-title">Results In</div>
+                                    <div class="stats-center-value">90 Days</div>
+                                </div>
                             </div>
-                            <div class="stat">
-                                <div class="stat-value">87%</div>
-                                <div class="stat-label">Client Retention</div>
+
+                            <!-- Floating Stats (positioned via JS) -->
+                            <div class="floating-stat shape-1" data-stat="1">
+                                <div class="floating-stat-value">€8.4k</div>
+                                <div class="floating-stat-label">Monthly Revenue</div>
                             </div>
-                            <div class="stat">
-                                <div class="stat-value">25+</div>
-                                <div class="stat-label">New Clients/Mo</div>
+
+                            <div class="floating-stat shape-2" data-stat="2">
+                                <div class="floating-stat-value">87%</div>
+                                <div class="floating-stat-label">Client Retention</div>
                             </div>
-                            <div class="stat">
-                                <div class="stat-value">15hrs</div>
-                                <div class="stat-label">Time Saved/Week</div>
+
+                            <div class="floating-stat shape-3" data-stat="3">
+                                <div class="floating-stat-value">25+</div>
+                                <div class="floating-stat-label">New Clients/Mo</div>
+                            </div>
+
+                            <div class="floating-stat shape-4" data-stat="4">
+                                <div class="floating-stat-value">15hrs</div>
+                                <div class="floating-stat-label">Time Saved/Week</div>
                             </div>
                         </div>
                     </div>
@@ -922,22 +1536,72 @@
 
         <!-- Services Section -->
         <section class="services" id="services">
+            <div class="services-decoration">
+                <div class="decoration-circle"></div>
+                <div class="decoration-circle"></div>
+                <div class="decoration-circle"></div>
+            </div>
+
             <div class="section-header reveal">
                 <h2 class="section-title">Everything You Need to <em>Scale</em></h2>
-                <p style="font-size: 1.25rem; color: var(--gray);">Complete digital transformation for veterinary practices</p>
+                <p style="font-size: 1.35rem; color: var(--gray); max-width: 700px; margin: 0 auto; line-height: 1.6;">
+                    Complete digital transformation for veterinary practices
+                </p>
             </div>
 
             <div class="services-grid">
                 <div class="service-card reveal">
-                    <div class="service-icon">🚀</div>
-                    <h3>Growth Automation</h3>
-                    <p>Automated referrals, reviews, and client reactivation campaigns that run 24/7.</p>
+                    <div class="service-icon-wrapper">
+                        <div class="service-icon">🌐</div>
+                    </div>
+                    <h3>Professional Website</h3>
+                    <p>Mobile-optimized, SEO-ready website that converts visitors into clients.</p>
+                    <span class="service-value">Worth €2,000 • FREE</span>
                 </div>
 
                 <div class="service-card reveal">
-                    <div class="service-icon">📍</div>
+                    <div class="service-icon-wrapper">
+                        <div class="service-icon">📅</div>
+                    </div>
+                    <h3>Online Booking System</h3>
+                    <p>24/7 automated appointments with smart reminders. Reduce no-shows by 75%.</p>
+                    <span class="service-value">Worth €1,500 • FREE</span>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <div class="service-icon">📊</div>
+                    </div>
+                    <h3>KPI Dashboard</h3>
+                    <p>Track revenue, retention, and growth metrics in real-time. Make data-driven decisions.</p>
+                    <span class="service-value">Worth €800 • FREE</span>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <div class="service-icon">💳</div>
+                    </div>
+                    <h3>Membership Programs</h3>
+                    <p>Convert one-time visits into €50-150 monthly recurring revenue per client automatically.</p>
+                    <span class="service-value">Unlimited Potential</span>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <div class="service-icon">🚀</div>
+                    </div>
+                    <h3>Growth Automation</h3>
+                    <p>Automated referrals, reviews, and client reactivation campaigns that run 24/7.</p>
+                    <span class="service-value">Set & Forget</span>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <div class="service-icon">📍</div>
+                    </div>
                     <h3>Local SEO Domination</h3>
                     <p>Rank #1 on Google for "veterinarian Vienna" and attract 25+ new clients monthly.</p>
+                    <span class="service-value">25+ New Clients/Mo</span>
                 </div>
             </div>
         </section>
@@ -1020,8 +1684,43 @@
     </div>
 
     <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+            const particleCount = 40;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (18 + Math.random() * 12) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create sparkles
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            if (!sparklesContainer) return;
+            const sparkleCount = 20;
+
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 4 + 's';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
         // Preloader
         window.addEventListener('load', () => {
+            createParticles();
+            createSparkles();
+            
             setTimeout(() => {
                 const preloader = document.getElementById('preloader');
                 if (preloader) {
@@ -1031,6 +1730,7 @@
 
             setTimeout(() => {
                 initScrollAnimations();
+                initFloatingStats();
             }, 1600);
         });
 
@@ -1039,14 +1739,16 @@
             const cursor = document.getElementById('cursor');
 
             document.addEventListener('mousemove', (e) => {
-                cursor.style.left = e.clientX + 'px';
-                cursor.style.top = e.clientY + 'px';
+                if (cursor) {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                }
             });
 
-            const hoverElements = document.querySelectorAll('a, button, .service-card, .stats-card, .feature-item');
+            const hoverElements = document.querySelectorAll('a, button, .service-card, .floating-stat, .feature-item');
             hoverElements.forEach(elem => {
-                elem.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-                elem.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+                elem.addEventListener('mouseenter', () => cursor && cursor.classList.add('hovering'));
+                elem.addEventListener('mouseleave', () => cursor && cursor.classList.remove('hovering'));
             });
         }
 
@@ -1055,16 +1757,19 @@
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             const scrolled = (winScroll / height) * 100;
-            document.getElementById('scrollProgress').style.width = scrolled + '%';
+            const progressBar = document.getElementById('scrollProgress');
+            if (progressBar) {
+                progressBar.style.width = scrolled + '%';
+            }
         });
 
         // Navigation Scroll Effect
         const nav = document.getElementById('nav');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
+                nav && nav.classList.add('scrolled');
             } else {
-                nav.classList.remove('scrolled');
+                nav && nav.classList.remove('scrolled');
             }
         });
 
@@ -1074,25 +1779,29 @@
         const menuOverlay = document.getElementById('menuOverlay');
         const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
 
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            menuOverlay.classList.toggle('active');
-            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-        });
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                mobileMenu && mobileMenu.classList.toggle('active');
+                menuOverlay && menuOverlay.classList.toggle('active');
+                document.body.style.overflow = mobileMenu && mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+        }
 
-        menuOverlay.addEventListener('click', () => {
-            menuToggle.classList.remove('active');
-            mobileMenu.classList.remove('active');
-            menuOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+        if (menuOverlay) {
+            menuOverlay.addEventListener('click', () => {
+                menuToggle && menuToggle.classList.remove('active');
+                mobileMenu && mobileMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
 
         mobileMenuLinks.forEach(link => {
             link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                mobileMenu.classList.remove('active');
-                menuOverlay.classList.remove('active');
+                menuToggle && menuToggle.classList.remove('active');
+                mobileMenu && mobileMenu.classList.remove('active');
+                menuOverlay && menuOverlay.classList.remove('active');
                 document.body.style.overflow = '';
             });
         });
@@ -1131,6 +1840,113 @@
             });
         }
 
+        // Floating Stats System
+        let mouseX = 0;
+        let mouseY = 0;
+        let statsInitialized = false;
+
+        function initFloatingStats() {
+            const container = document.getElementById('statsContainer');
+            const floatingStats = document.querySelectorAll('.floating-stat');
+            
+            if (!container || floatingStats.length === 0) return;
+
+            const containerRect = container.getBoundingClientRect();
+            const centerX = 300; // Half of 600px container
+            const centerY = 300;
+
+            // Initial positions around center (in a circular pattern)
+            const radius = 220;
+            const angles = [45, 135, 225, 315]; // Degrees
+
+            floatingStats.forEach((stat, index) => {
+                const angle = (angles[index] * Math.PI) / 180;
+                const x = centerX + Math.cos(angle) * radius - 80; // -80 to center the card (half width)
+                const y = centerY + Math.sin(angle) * radius - 60; // -60 to center the card (half height)
+                
+                stat.dataset.baseX = x;
+                stat.dataset.baseY = y;
+                stat.dataset.currentX = x;
+                stat.dataset.currentY = y;
+                
+                stat.style.left = x + 'px';
+                stat.style.top = y + 'px';
+            });
+
+            mouseX = centerX;
+            mouseY = centerY;
+            statsInitialized = true;
+
+            // Start animation loop
+            animateFloatingStats();
+        }
+
+        // Track mouse movement on stats container
+        const statsContainer = document.getElementById('statsContainer');
+        if (statsContainer) {
+            statsContainer.addEventListener('mousemove', (e) => {
+                const rect = statsContainer.getBoundingClientRect();
+                mouseX = e.clientX - rect.left;
+                mouseY = e.clientY - rect.top;
+            });
+
+            statsContainer.addEventListener('mouseleave', () => {
+                mouseX = 300;
+                mouseY = 300;
+            });
+        }
+
+        // Animate floating stats
+        function animateFloatingStats() {
+            if (!statsInitialized) return;
+
+            const floatingStats = document.querySelectorAll('.floating-stat');
+            
+            floatingStats.forEach((stat) => {
+                const baseX = parseFloat(stat.dataset.baseX);
+                const baseY = parseFloat(stat.dataset.baseY);
+                const currentX = parseFloat(stat.dataset.currentX);
+                const currentY = parseFloat(stat.dataset.currentY);
+                
+                // Calculate distance from mouse
+                const dx = mouseX - baseX;
+                const dy = mouseY - baseY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                // Magnetic effect
+                const maxDistance = 250;
+                const influence = 0.2;
+                
+                let targetX = baseX;
+                let targetY = baseY;
+                
+                if (distance < maxDistance && distance > 0) {
+                    const force = (1 - distance / maxDistance) * influence;
+                    targetX = baseX + dx * force;
+                    targetY = baseY + dy * force;
+                }
+                
+                // Smooth interpolation
+                const newX = currentX + (targetX - currentX) * 0.1;
+                const newY = currentY + (targetY - currentY) * 0.1;
+                
+                stat.dataset.currentX = newX;
+                stat.dataset.currentY = newY;
+                
+                stat.style.left = newX + 'px';
+                stat.style.top = newY + 'px';
+            });
+            
+            requestAnimationFrame(animateFloatingStats);
+        }
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                initFloatingStats();
+            }
+        });
+
         // Magnetic Effect for CTA Buttons
         document.querySelectorAll('.nav-cta, .cta-button').forEach(btn => {
             btn.addEventListener('mousemove', function(e) {
@@ -1152,7 +1968,7 @@
             const shapes = document.querySelectorAll('.shape');
             
             shapes.forEach((shape, index) => {
-                const speed = 0.5 + (index * 0.1);
+                const speed = 0.3 + (index * 0.05);
                 const yPos = -(scrolled * speed);
                 shape.style.transform = `translateY(${yPos}px)`;
             });
@@ -1168,8 +1984,8 @@
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
 
-                const rotateX = (y - centerY) / 10;
-                const rotateY = (centerX - x) / 10;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
 
                 this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
             });
@@ -1204,11 +2020,11 @@
             }, 16);
         };
 
-        // Trigger counter animation when stats card is visible
+        // Trigger counter animation when stats visible
         const statsObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const statValues = entry.target.querySelectorAll('.stat-value');
+                    const statValues = entry.target.querySelectorAll('.floating-stat-value');
                     statValues.forEach(stat => {
                         const text = stat.textContent;
                         if (text.includes('€8.4k')) animateValue(stat, 0, 8.4, 2000);
@@ -1219,11 +2035,11 @@
                     statsObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.5 });
+        }, { threshold: 0.3 });
 
-        const statsCard = document.querySelector('.stats-card');
-        if (statsCard) {
-            statsObserver.observe(statsCard);
+        const statsShowcase = document.querySelector('.stats-showcase');
+        if (statsShowcase) {
+            statsObserver.observe(statsShowcase);
         }
 
         // Feature numbers animation
@@ -1231,6 +2047,7 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const number = entry.target.querySelector('.feature-number');
+                    if (!number) return;
                     const text = number.textContent;
                     
                     if (text.includes('47+')) {
@@ -1252,28 +2069,4 @@
         });
     </script>
 </body>
-</html>">
-                    <div class="service-icon">🌐</div>
-                    <h3>Professional Website</h3>
-                    <p>Mobile-optimized, SEO-ready website that converts visitors into clients. Worth €2,000 - completely free.</p>
-                </div>
-
-                <div class="service-card reveal">
-                    <div class="service-icon">📅</div>
-                    <h3>Online Booking System</h3>
-                    <p>24/7 automated appointments with smart reminders. Reduce no-shows by 75%. Worth €1,500.</p>
-                </div>
-
-                <div class="service-card reveal">
-                    <div class="service-icon">📊</div>
-                    <h3>KPI Dashboard</h3>
-                    <p>Track revenue, retention, and growth metrics in real-time. Make data-driven decisions. Worth €800.</p>
-                </div>
-
-                <div class="service-card reveal">
-                    <div class="service-icon">💳</div>
-                    <h3>Membership Programs</h3>
-                    <p>Convert one-time visits into €50-150 monthly recurring revenue per client automatically.</p>
-                </div>
-
-                <div class="service-card reveal
+</html>
